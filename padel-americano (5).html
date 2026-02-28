@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr" style="background:#000;color-scheme:dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Padel">
+<meta name="theme-color" content="#000000">
+<title>Padel Americano</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎾</text></svg>">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUGFkZWwgQW1lcmljYW5vIiwic2hvcnRfbmFtZSI6IlBhZGVsIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJzdGFydF91cmwiOiIuIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwMDAwMDAiLCJ0aGVtZV9jb2xvciI6IiMwMDAwMDAifQ==">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark!important;--bg:#000;--card:#0D0D0D;--card2:#111;--accent:#F97316;--accentL:#FB923C;--accentD:rgba(249,115,22,.15);--green:#22C55E;--greenD:rgba(34,197,94,.12);--red:#EF4444;--yellow:#EAB308;--yellowD:rgba(234,179,8,.12);--blue:#3B82F6;--blueD:rgba(59,130,246,.12);--purple:#A855F7;--text:#E0E0E0;--muted:#888;--dim:#555;--border:#1C1C1C;--border2:#2C2C2C}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;color-scheme:dark!important}
+html,body{height:100%;background:#000!important;color:var(--text)}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+div,section,main,header,footer,nav{background-color:transparent}
+input,textarea,select,button,option{background-color:var(--card)!important;color:var(--text)!important;-webkit-appearance:none!important;appearance:none!important}
+input::placeholder{color:var(--dim)!important;-webkit-text-fill-color:var(--dim)!important}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--card) inset!important;-webkit-text-fill-color:var(--text)!important}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none!important}
+input[type=number]{-moz-appearance:textfield!important}
+input:focus{outline:none;border-color:var(--accent)!important}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes drawReveal{0%{transform:rotateY(90deg);opacity:0}100%{transform:rotateY(0);opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.cnt{max-width:700px;margin:0 auto;padding:20px}
+.btn{border:none!important;border-radius:12px;font-weight:600;font-size:14px;transition:all .2s;display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:12px 20px}
+.ba{background:var(--accent)!important;color:#fff!important}.ba:hover{background:var(--accentL)!important}
+.bg{background:var(--green)!important;color:#fff!important}
+.br{background:var(--red)!important;color:#fff!important}
+.bb{background:var(--blue)!important;color:#fff!important}
+.bp{background:var(--purple)!important;color:#fff!important}
+.bo{background:transparent!important;color:var(--muted)!important;border:1px solid var(--border)!important}.bo:hover{border-color:var(--border2)!important;color:var(--text)!important}
+.bt{background:transparent!important;color:var(--muted)!important;border:none!important}
+.btn:disabled{opacity:.4;cursor:not-allowed}.bs{padding:6px 12px;font-size:12px;border-radius:8px}
+.ti{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--border)!important;background:var(--card)!important;color:var(--text)!important;font-size:15px;font-family:inherit}
+.si{width:46px;height:46px;text-align:center;border-radius:10px;border:2px solid var(--border)!important;background:var(--card)!important;color:var(--text)!important;font-size:18px;font-weight:800;font-family:'Outfit',sans-serif}
+.si:focus{border-color:var(--accent)!important}.si.w{border-color:rgba(34,197,94,.5)!important;color:var(--green)!important}.si.l{border-color:var(--border)!important;color:var(--dim)!important}.si:disabled{background:#000!important;color:var(--dim)!important}
+.lb{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:block}
+.cd{background:var(--card)!important;border-radius:14px;border:1px solid var(--border);padding:20px}
+.mc{background:var(--card)!important;border-radius:16px;border:1px solid var(--border);padding:20px;margin-bottom:12px;position:relative}
+.mc.done{border-color:rgba(34,197,94,.3)}
+.cl{display:inline-block;background:var(--accentD)!important;color:var(--accent);font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;text-transform:uppercase;letter-spacing:.5px}
+.tn{font-weight:700;font-size:15px;color:var(--text)}.tn.w{color:var(--green)}
+.sr{display:grid;grid-template-columns:36px 1fr 50px 44px 44px 50px;padding:12px 14px;align-items:center;border-radius:12px;background:var(--card)!important;border:1px solid var(--border);margin-bottom:4px}
+.sh{display:grid;grid-template-columns:36px 1fr 50px 44px 44px 50px;padding:6px 14px;font-size:11px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.sr.win{background:rgba(249,115,22,.08)!important;border-color:rgba(249,115,22,.3)}
+.rp{padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;border:1px solid var(--border)!important;background:var(--card)!important;color:var(--muted)!important;transition:all .2s;display:inline-block;margin:0 6px 6px 0}
+.rp.act{background:var(--accent)!important;color:#fff!important;border-color:transparent!important}.rp.dn{border-color:rgba(34,197,94,.3)!important;color:var(--green)!important}.rp.act.dn{background:var(--green)!important;color:#fff!important}
+.tab{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:600;border:none!important;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent!important;color:var(--muted)!important;transition:all .2s}
+.tab.act{background:var(--accent)!important;color:#fff!important}
+.fb{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid var(--border)!important;background:var(--card)!important;color:var(--muted)!important;cursor:pointer;transition:all .2s;text-align:center}
+.fb.act{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+#confetti{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:999;overflow:hidden;display:none}
+.pc{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--card)!important;border-radius:12px;border:1px solid var(--border);margin-bottom:6px}
+.pn{width:28px;height:28px;border-radius:50%;background:var(--accentD)!important;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.ig{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.ic{background:var(--card)!important;border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px;color:var(--muted);font-weight:600}
+.ic span{color:var(--text)}
+.mode-card{background:var(--card)!important;border:2px solid var(--border);border-radius:16px;padding:24px;cursor:pointer;transition:all .2s;text-align:center}
+.mode-card:hover{border-color:var(--border2)}.mode-card.sel{border-color:var(--accent)}
+.tc{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--card)!important;border-radius:12px;border:1px solid var(--border);margin-bottom:8px}
+.tnum{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.tcard{background:var(--card)!important;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:12px;cursor:pointer;transition:all .2s}
+.tcard:hover{border-color:var(--border2)}
+.tcard .status{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase}
+.pot-card{background:var(--card)!important;border:2px solid var(--border);border-radius:14px;padding:12px;min-height:120px;flex:1}
+.pot-player{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#111!important;border-radius:10px;margin-bottom:6px;font-weight:600;font-size:14px;cursor:grab;border:1px solid var(--border)}
+.draw-team{animation:drawReveal .6s ease;background:var(--card)!important;border:1px solid var(--accent);border-radius:14px;padding:16px;margin-bottom:10px;text-align:center}
+.num-ctrl{display:flex;align-items:center;gap:12px}
+.num-ctrl button{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.num-ctrl span{font-size:20px;font-weight:800;font-family:'Outfit',sans-serif;min-width:40px;text-align:center;color:var(--text)}
+</style>
+</head>
+<body style="background:#000!important">
+<div id="confetti"></div>
+<div id="root" style="background:#000!important"></div>
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+var tournaments=[], curTid=null, page='home';
+// Tournament sub-state
+var subPage='', AR=0, tTab='matches';
+// Setup temp state
+var tmpName='',tmpClub='',tmpMode='',tmpNS=1,tmpPlayers=[],tmpTeams=[],tmpAutoC=true,tmpCourts=1,tmpAutoR=true,tmpRounds=6;
+var tmpDrawMode='manual',tmpPot1=[],tmpPot2=[],tmpDrawPlayers=[],drawnTeams=[];
+
+var _m={},_ls=false;
+try{localStorage.setItem('_t','1');localStorage.removeItem('_t');_ls=true}catch(e){}
+function _s(k,v){if(_ls)try{localStorage.setItem(k,v)}catch(e){_m[k]=v}else _m[k]=v}
+function _g(k){if(_ls)try{return localStorage.getItem(k)}catch(e){return _m[k]||null}return _m[k]||null}
+function save(){_s('pd2',JSON.stringify({tournaments:tournaments,curTid:curTid}))}
+function load(){try{var d=_g('pd2');if(d){var o=JSON.parse(d);tournaments=o.tournaments||[];curTid=o.curTid||null}}catch(e){}}
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function shuf(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+function curT(){if(!curTid)return null;for(var i=0;i<tournaments.length;i++)if(tournaments[i].id===curTid)return tournaments[i];return null}
+function tName(t){return t.p1+' & '+t.p2}
+function gn(T,id){for(var i=0;i<T.players.length;i++)if(T.players[i].id===id)return T.players[i].name;return'?'}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5)}
+var TCOLS=['#F97316','#3B82F6','#22C55E','#A855F7','#EAB308','#EF4444','#06B6D4','#EC4899','#84CC16','#F43F5E'];
+
+// ═══════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════
+function render(){
+  var root=document.getElementById('root');
+  var h=topbar();
+  h+='<div class="cnt" style="animation:fadeIn .3s ease">';
+  if(page==='home')h+=pgHome();
+  else if(page==='create')h+=pgCreate();
+  else if(page==='setup')h+=pgSetup();
+  else if(page==='draw')h+=pgDraw();
+  else if(page==='tournament')h+=pgTournament();
+  else if(page==='rules')h+=pgRules();
+  h+='</div>';
+  root.innerHTML=h;
+  setTimeout(function(){var e=document.getElementById('auto-focus');if(e)e.focus()},30);
+}
+
+function topbar(){
+  var T=curT();
+  return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border);background:#000!important"><div style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="page=\'home\';curTid=null;render()"><span style="font-size:20px">🎾</span><span style="font-weight:700;font-family:Outfit,sans-serif;font-size:16px;color:var(--text)">Padel <span style="color:var(--accent)">Americano</span></span></div>'+
+  (T?'<div style="font-size:13px;color:var(--muted);font-weight:600;max-width:200px;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+esc(T.name)+'</div>':'')+
+  '</div>';
+}
+
+// ═══════════════════════════════════════
+// HOME - Tournament list
+// ═══════════════════════════════════════
+function pgHome(){
+  var active=tournaments.filter(function(t){return!t.completed});
+  var done=tournaments.filter(function(t){return t.completed});
+  var h='<div style="text-align:center;padding-top:40px;margin-bottom:32px"><div style="font-size:56px;margin-bottom:12px">🎾</div>'+
+    '<h1 style="font-size:34px;font-weight:800;font-family:Outfit,sans-serif;letter-spacing:-1px;color:var(--text)">Padel <span style="color:var(--accent)">Americano</span></h1>'+
+    '<p style="color:var(--muted);font-size:14px;margin-top:8px">Organise tes tournois de padel</p></div>';
+  h+='<button class="btn ba" style="width:100%;padding:16px;font-size:16px;border-radius:14px;margin-bottom:28px" onclick="initCreate()">＋ Créer un tournoi</button>';
+
+  if(active.length>0){
+    h+='<span class="lb" style="color:var(--accent)">🔥 Tournois en cours ('+active.length+')</span>';
+    active.forEach(function(t){h+=tournamentCard(t)});
+    h+='<div style="margin-bottom:24px"></div>';
+  }
+  if(done.length>0){
+    h+='<span class="lb">✅ Terminés ('+done.length+')</span>';
+    done.forEach(function(t){h+=tournamentCard(t)});
+  }
+  if(tournaments.length===0){
+    h+='<div style="text-align:center;padding:40px 20px;color:var(--dim);font-size:14px;background:var(--card)!important;border-radius:14px;border:1px dashed var(--border)">Aucun tournoi. Crée ton premier !</div>';
+  }
+  h+='<div style="text-align:center;margin-top:24px"><button class="btn bt" onclick="page=\'rules\';render()">ℹ️ Règles du jeu</button></div>';
+  return h;
+}
+
+function tournamentCard(t){
+  var totalM=0,doneM=0;t.rounds.forEach(function(r){r.matches.forEach(function(m){totalM++;if(m.completed)doneM++})});
+  var pct=totalM>0?Math.round((doneM/totalM)*100):0;
+  var modeLabel=t.mode==='americano'?'🔄 Americano':'👥 Équipes fixes';
+  var nE=t.mode==='teams'?t.teams.length:t.players.length;
+  return '<div class="tcard" onclick="openTournament(\''+t.id+'\')">'+
+    '<div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px"><div><div style="font-weight:700;font-size:16px;color:var(--text)">'+esc(t.name)+'</div>'+(t.club?'<div style="color:var(--dim);font-size:12px;margin-top:2px">🏟️ '+esc(t.club)+'</div>':'')+'</div>'+
+    '<span class="status" style="background:'+(t.completed?'var(--greenD)!important;color:var(--green)':'var(--accentD)!important;color:var(--accent)')+'">'+( t.completed?'✅ Terminé':'▶ En cours')+'</span></div>'+
+    '<div style="display:flex;gap:12px;font-size:12px;color:var(--muted);margin-bottom:10px"><span>'+modeLabel+'</span><span>'+nE+(t.mode==='teams'?' éq.':' joueurs')+'</span><span>'+doneM+'/'+totalM+' matchs</span></div>'+
+    '<div style="height:4px;background:#111!important;border-radius:2px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+(t.completed?'var(--green)':'var(--accent)')+';border-radius:2px;transition:width .3s"></div></div></div>';
+}
+
+function openTournament(id){curTid=id;page='tournament';AR=0;tTab='matches';save();render()}
+
+// ═══════════════════════════════════════
+// CREATE - Tournament wizard
+// ═══════════════════════════════════════
+function initCreate(){tmpName='';tmpClub='';tmpMode='';tmpNS=1;tmpPlayers=[];tmpTeams=[];tmpAutoC=true;tmpCourts=1;tmpAutoR=true;tmpRounds=6;tmpDrawMode='manual';tmpPot1=[];tmpPot2=[];tmpDrawPlayers=[];drawnTeams=[];page='create';render()}
+
+function pgCreate(){
+  return '<button class="btn bt" style="margin-bottom:20px" onclick="page=\'home\';render()">← Retour</button>'+
+    '<h2 style="font-size:28px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text);margin-bottom:24px">Nouveau tournoi</h2>'+
+    '<div style="margin-bottom:20px"><span class="lb">Nom du tournoi *</span><input type="text" id="auto-focus" class="ti" placeholder="Ex: Tournoi Ramadan 2025" value="'+esc(tmpName)+'" oninput="tmpName=this.value"></div>'+
+    '<div style="margin-bottom:28px"><span class="lb">Club (optionnel)</span><input type="text" class="ti" placeholder="Ex: Padel Club Mohammedia" value="'+esc(tmpClub)+'" oninput="tmpClub=this.value"></div>'+
+    '<span class="lb">Format de jeu</span>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px">'+
+    '<div class="mode-card'+(tmpMode==='americano'?' sel':'')+'" onclick="tmpMode=\'americano\';render()"><div style="font-size:36px;margin-bottom:10px">🔄</div><h3 style="font-size:16px;font-weight:800;font-family:Outfit,sans-serif;margin-bottom:6px;color:var(--text)">Americano</h3><p style="color:var(--muted);font-size:12px;line-height:1.4">Partenaires changent chaque tour</p></div>'+
+    '<div class="mode-card'+(tmpMode==='teams'?' sel':'')+'" onclick="tmpMode=\'teams\';render()"><div style="font-size:36px;margin-bottom:10px">👥</div><h3 style="font-size:16px;font-weight:800;font-family:Outfit,sans-serif;margin-bottom:6px;color:var(--text)">Équipes fixes</h3><p style="color:var(--muted);font-size:12px;line-height:1.4">Équipes définies au départ</p></div></div>'+
+    '<button class="btn ba" style="width:100%;padding:16px;font-size:16px;border-radius:14px;'+((!tmpName.trim()||!tmpMode)?'opacity:.4;cursor:not-allowed':'')+'" '+((!tmpName.trim()||!tmpMode)?'disabled':'')+' onclick="goSetup()">Suivant →</button>';
+}
+
+function goSetup(){if(!tmpName.trim()||!tmpMode)return;if(tmpMode==='teams'){subPage='team-choice';page='setup'}else{page='setup';subPage=''}render()}
+
+// ═══════════════════════════════════════
+// SETUP
+// ═══════════════════════════════════════
+function pgSetup(){
+  if(tmpMode==='teams'&&subPage==='team-choice')return pgTeamChoice();
+  if(tmpMode==='teams')return pgSetupTeams();
+  return pgSetupAm();
+}
+
+// ── TEAM CHOICE: Manual vs Draw ─────────
+function pgTeamChoice(){
+  return '<button class="btn bt" style="margin-bottom:20px" onclick="page=\'create\';render()">← Retour</button>'+
+    '<h2 style="font-size:28px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text);margin-bottom:8px">👥 Composition des équipes</h2>'+
+    '<p style="color:var(--muted);font-size:14px;margin-bottom:28px">Comment veux-tu former les équipes ?</p>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+
+    '<div class="mode-card" onclick="tmpDrawMode=\'manual\';subPage=\'\';tmpTeams=[];render()"><div style="font-size:36px;margin-bottom:10px">✏️</div><h3 style="font-size:16px;font-weight:800;font-family:Outfit,sans-serif;margin-bottom:6px;color:var(--text)">Manuel</h3><p style="color:var(--muted);font-size:12px;line-height:1.4">Tu choisis les équipes toi-même</p></div>'+
+    '<div class="mode-card" onclick="tmpDrawMode=\'draw\';tmpDrawPlayers=[];tmpPot1=[];tmpPot2=[];drawnTeams=[];page=\'draw\';subPage=\'players\';render()"><div style="font-size:36px;margin-bottom:10px">🎲</div><h3 style="font-size:16px;font-weight:800;font-family:Outfit,sans-serif;margin-bottom:6px;color:var(--text)">Tirage au sort</h3><p style="color:var(--muted);font-size:12px;line-height:1.4">Chapeaux équilibrés style Ligue des Champions</p></div></div>';
+}
+
+// ── SETUP AMERICANO ─────────────────────
+function pgSetupAm(){
+  var n=tmpPlayers.length;
+  var maxC=Math.floor(n/4)||1, optC=maxC;
+  if(tmpAutoC)tmpCourts=optC;
+  var courts=tmpCourts, playing=courts*4, sit=n-playing;
+  if(sit<0)sit=0;
+  var optR=n<=6?n-1:Math.min(n+1,14);if(optR<1)optR=1;
+  if(tmpAutoR)tmpRounds=optR;
+
+  var h='<button class="btn bt" style="margin-bottom:20px" onclick="page=\'create\';render()">← Retour</button>'+
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="font-size:24px">🔄</span><h2 style="font-size:26px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text)">'+esc(tmpName)+'</h2></div>'+
+    (tmpClub?'<p style="color:var(--dim);font-size:13px;margin-bottom:20px">🏟️ '+esc(tmpClub)+'</p>':'<div style="margin-bottom:20px"></div>');
+
+  // Sets
+  h+='<div style="margin-bottom:20px"><span class="lb">Sets par match</span><div style="display:flex;gap:8px"><div class="fb'+(tmpNS===1?' act':'')+'" onclick="tmpNS=1;render()">1 Set</div><div class="fb'+(tmpNS===2?' act':'')+'" onclick="tmpNS=2;render()">2 Sets</div><div class="fb'+(tmpNS===3?' act':'')+'" onclick="tmpNS=3;render()">3 Sets</div></div></div>';
+  // Courts
+  h+='<div style="margin-bottom:20px"><span class="lb">Nombre de terrains</span><div style="display:flex;gap:8px;margin-bottom:10px"><div class="fb'+(tmpAutoC?' act':'')+'" onclick="tmpAutoC=true;render()">Auto ('+optC+')</div><div class="fb'+(!tmpAutoC?' act':'')+'" onclick="tmpAutoC=false;if(tmpCourts>'+maxC+')tmpCourts='+maxC+';render()">Manuel</div></div>';
+  if(!tmpAutoC&&n>=4)h+='<div class="num-ctrl"><button class="btn bo" onclick="if(tmpCourts>1){tmpCourts--;render()}">−</button><span>'+tmpCourts+'</span><button class="btn bo" onclick="if(tmpCourts<'+maxC+'){tmpCourts++;render()}">＋</button><span style="font-size:13px;color:var(--muted);font-weight:400;margin-left:8px">terrain'+(tmpCourts>1?'s':'')+'</span></div>';
+  h+='</div>';
+  // Rounds
+  h+='<div style="margin-bottom:20px"><span class="lb">Nombre de tours</span><div style="display:flex;gap:8px;margin-bottom:10px"><div class="fb'+(tmpAutoR?' act':'')+'" onclick="tmpAutoR=true;render()">Auto ('+optR+')</div><div class="fb'+(!tmpAutoR?' act':'')+'" onclick="tmpAutoR=false;render()">Manuel</div></div>';
+  if(!tmpAutoR)h+='<div class="num-ctrl"><button class="btn bo" onclick="if(tmpRounds>1){tmpRounds--;render()}">−</button><span>'+tmpRounds+'</span><button class="btn bo" onclick="if(tmpRounds<20){tmpRounds++;render()}">＋</button><span style="font-size:13px;color:var(--muted);font-weight:400;margin-left:8px">tours</span></div>';
+  h+='</div>';
+  // Add player
+  h+='<div style="margin-bottom:20px"><span class="lb">Ajouter un joueur</span><div style="display:flex;gap:8px"><input type="text" id="auto-focus" class="ti" style="flex:1" placeholder="Nom du joueur..." autocomplete="off" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addTmpP()}"><button class="btn ba" style="padding:12px 20px" onclick="addTmpP()">＋</button></div></div>';
+  // Info chips
+  if(n>=4)h+='<div class="ig"><div class="ic">🏟️ <span>'+courts+'</span> terrain'+(courts>1?'s':'')+'</div><div class="ic">👥 <span>'+playing+'</span>/tour</div>'+(sit>0?'<div class="ic">⏸️ <span>'+sit+'</span> attendent</div>':'<div class="ic" style="border-color:rgba(34,197,94,.3)!important;color:var(--green)">✅ Tous jouent</div>')+'<div class="ic">🔁 <span>'+tmpRounds+'</span> tours</div></div>';
+  // Player list
+  h+='<div style="margin-bottom:24px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="lb" style="margin-bottom:0">Joueurs ('+n+')</span>'+(n>=4?'<span style="color:var(--green);font-size:12px;font-weight:600;background:var(--greenD);padding:4px 10px;border-radius:20px">✓ Prêt</span>':'')+'</div>';
+  if(n===0)h+='<div style="text-align:center;padding:30px 20px;color:var(--dim);font-size:14px;background:var(--card)!important;border-radius:14px;border:1px dashed var(--border)">Aucun joueur</div>';
+  else tmpPlayers.forEach(function(p,i){h+='<div class="pc"><div style="display:flex;align-items:center;gap:12px"><span class="pn">'+(i+1)+'</span><span style="font-weight:600;font-size:14px;color:var(--text)">'+esc(p.name)+'</span></div><button class="btn bt" style="font-size:18px;padding:4px" onclick="tmpPlayers.splice('+i+',1);render()">✕</button></div>'});
+  h+='</div>';
+  h+='<button class="btn ba" style="width:100%;padding:16px;font-size:16px;border-radius:14px;'+(n<4?'opacity:.4;cursor:not-allowed':'')+'" '+(n<4?'disabled':'')+' onclick="launchAm()">▶ Lancer le tournoi ('+n+' joueurs)</button>';
+  if(n>0&&n<4)h+='<p style="text-align:center;color:var(--red);font-size:13px;margin-top:8px">Min. 4 joueurs</p>';
+  return h;
+}
+
+function addTmpP(){var i=document.getElementById('auto-focus');if(!i)return;var n=i.value.trim();if(!n)return;for(var j=0;j<tmpPlayers.length;j++)if(tmpPlayers[j].name.toLowerCase()===n.toLowerCase()){i.value='';return}tmpPlayers.push({id:uid(),name:n});i.value='';render()}
+
+// ── SETUP TEAMS (manual) ────────────────
+function pgSetupTeams(){
+  var n=tmpTeams.length;
+  var maxC=Math.floor(n/2)||1, optC=maxC;
+  if(tmpAutoC)tmpCourts=optC;
+  var courts=tmpCourts, playing=courts*2, sit=n-playing;if(sit<0)sit=0;
+  var optR=n-1+(n%2);if(optR<1)optR=1;
+  if(tmpAutoR)tmpRounds=optR;
+
+  var h='<button class="btn bt" style="margin-bottom:20px" onclick="subPage=\'team-choice\';render()">← Retour</button>'+
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="font-size:24px">👥</span><h2 style="font-size:26px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text)">'+esc(tmpName)+'</h2></div>'+
+    (tmpClub?'<p style="color:var(--dim);font-size:13px;margin-bottom:20px">🏟️ '+esc(tmpClub)+'</p>':'<div style="margin-bottom:20px"></div>');
+
+  h+='<div style="margin-bottom:20px"><span class="lb">Sets par match</span><div style="display:flex;gap:8px"><div class="fb'+(tmpNS===1?' act':'')+'" onclick="tmpNS=1;render()">1 Set</div><div class="fb'+(tmpNS===2?' act':'')+'" onclick="tmpNS=2;render()">2 Sets</div><div class="fb'+(tmpNS===3?' act':'')+'" onclick="tmpNS=3;render()">3 Sets</div></div></div>';
+  h+='<div style="margin-bottom:20px"><span class="lb">Terrains</span><div style="display:flex;gap:8px;margin-bottom:10px"><div class="fb'+(tmpAutoC?' act':'')+'" onclick="tmpAutoC=true;render()">Auto ('+optC+')</div><div class="fb'+(!tmpAutoC?' act':'')+'" onclick="tmpAutoC=false;render()">Manuel</div></div>';
+  if(!tmpAutoC&&n>=2)h+='<div class="num-ctrl"><button class="btn bo" onclick="if(tmpCourts>1){tmpCourts--;render()}">−</button><span>'+tmpCourts+'</span><button class="btn bo" onclick="if(tmpCourts<'+maxC+'){tmpCourts++;render()}">＋</button></div>';
+  h+='</div>';
+
+  h+='<div style="margin-bottom:20px"><span class="lb">Ajouter une équipe</span><div style="display:flex;gap:8px;margin-bottom:8px"><input type="text" id="auto-focus" class="ti" style="flex:1" placeholder="Joueur 1" onkeydown="if(event.key===\'Enter\'){event.preventDefault();document.getElementById(\'tp2\').focus()}"><input type="text" id="tp2" class="ti" style="flex:1" placeholder="Joueur 2" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addTmpTeam()}"></div><button class="btn ba" style="width:100%;padding:12px" onclick="addTmpTeam()">Ajouter l\'équipe</button></div>';
+
+  if(n>=2)h+='<div class="ig"><div class="ic">🏟️ <span>'+courts+'</span> terrain'+(courts>1?'s':'')+'</div><div class="ic">👥 <span>'+playing+'</span> éq./tour</div>'+(sit>0?'<div class="ic" style="color:var(--yellow)">⏸️ <span>'+sit+'</span> attend'+(sit>1?'ent':'')+'</div>':'<div class="ic" style="color:var(--green)">✅ Toutes jouent</div>')+'</div>';
+
+  h+='<div style="margin-bottom:24px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="lb" style="margin-bottom:0">Équipes ('+n+')</span>'+(n>=3?'<span style="color:var(--green);font-size:12px;font-weight:600;background:var(--greenD);padding:4px 10px;border-radius:20px">✓ Prêt</span>':'')+'</div>';
+  if(n===0)h+='<div style="text-align:center;padding:30px 20px;color:var(--dim);font-size:14px;background:var(--card)!important;border-radius:14px;border:1px dashed var(--border)">Aucune équipe</div>';
+  else tmpTeams.forEach(function(t,i){h+='<div class="tc"><div style="display:flex;align-items:center;gap:12px"><div class="tnum" style="background:'+TCOLS[i%10]+'!important">'+(i+1)+'</div><div><div style="font-weight:700;font-size:14px;color:var(--text)">'+esc(t.p1)+' & '+esc(t.p2)+'</div></div></div><button class="btn bt" style="font-size:18px;padding:4px" onclick="tmpTeams.splice('+i+',1);render()">✕</button></div>'});
+  h+='</div>';
+  h+='<button class="btn ba" style="width:100%;padding:16px;font-size:16px;border-radius:14px;'+(n<3?'opacity:.4;cursor:not-allowed':'')+'" '+(n<3?'disabled':'')+' onclick="launchTeams()">▶ Lancer ('+n+' équipes)</button>';
+  return h;
+}
+function addTmpTeam(){var a=document.getElementById('auto-focus'),b=document.getElementById('tp2');if(!a||!b)return;var n1=a.value.trim(),n2=b.value.trim();if(!n1||!n2)return;tmpTeams.push({id:uid(),p1:n1,p2:n2});a.value='';b.value='';render()}
+
+// ═══════════════════════════════════════
+// DRAW - Tirage au sort
+// ═══════════════════════════════════════
+function pgDraw(){
+  if(subPage==='players')return pgDrawPlayers();
+  if(subPage==='pots')return pgDrawPots();
+  if(subPage==='result')return pgDrawResult();
+  return '';
+}
+
+// Step 1: Add all players
+function pgDrawPlayers(){
+  var n=tmpDrawPlayers.length;
+  var h='<button class="btn bt" style="margin-bottom:20px" onclick="subPage=\'team-choice\';page=\'setup\';render()">← Retour</button>'+
+    '<h2 style="font-size:26px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text);margin-bottom:4px">🎲 Tirage au sort</h2>'+
+    '<p style="color:var(--muted);font-size:14px;margin-bottom:24px">Étape 1/3 — Ajoute tous les joueurs (nombre pair, min. 6)</p>';
+  h+='<div style="margin-bottom:20px"><div style="display:flex;gap:8px"><input type="text" id="auto-focus" class="ti" style="flex:1" placeholder="Nom du joueur..." autocomplete="off" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addDrawP()}"><button class="btn ba" style="padding:12px 20px" onclick="addDrawP()">＋</button></div></div>';
+  h+='<div style="margin-bottom:24px">';
+  if(n===0)h+='<div style="text-align:center;padding:30px;color:var(--dim);font-size:14px;background:var(--card)!important;border-radius:14px;border:1px dashed var(--border)">Aucun joueur</div>';
+  else tmpDrawPlayers.forEach(function(p,i){h+='<div class="pc"><div style="display:flex;align-items:center;gap:12px"><span class="pn">'+(i+1)+'</span><span style="font-weight:600;font-size:14px;color:var(--text)">'+esc(p)+'</span></div><button class="btn bt" style="font-size:18px;padding:4px" onclick="tmpDrawPlayers.splice('+i+',1);render()">✕</button></div>'});
+  h+='</div>';
+  var ok=n>=6&&n%2===0;
+  h+='<button class="btn ba" style="width:100%;padding:16px;font-size:16px;border-radius:14px;'+(ok?'':'opacity:.4;cursor:not-allowed')+'" '+(ok?'':'disabled')+' onclick="goDrawPots()">Répartir en chapeaux →</button>';
+  if(n>0&&n<6)h+='<p style="text-align:center;color:var(--red);font-size:13px;margin-top:8px">Min. 6 joueurs</p>';
+  if(n>=6&&n%2!==0)h+='<p style="text-align:center;color:var(--red);font-size:13px;margin-top:8px">Nombre de joueurs doit être pair</p>';
+  return h;
+}
+function addDrawP(){var i=document.getElementById('auto-focus');if(!i)return;var n=i.value.trim();if(!n||tmpDrawPlayers.indexOf(n)!==-1){i.value='';return}tmpDrawPlayers.push(n);i.value='';render()}
+function goDrawPots(){tmpPot1=[];tmpPot2=[];subPage='pots';render()}
+
+// Step 2: Assign to pots
+function pgDrawPots(){
+  var unassigned=tmpDrawPlayers.filter(function(p){return tmpPot1.indexOf(p)===-1&&tmpPot2.indexOf(p)===-1});
+  var half=tmpDrawPlayers.length/2;
+  var h='<button class="btn bt" style="margin-bottom:20px" onclick="subPage=\'players\';render()">← Retour</button>'+
+    '<h2 style="font-size:26px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text);margin-bottom:4px">🎲 Chapeaux</h2>'+
+    '<p style="color:var(--muted);font-size:14px;margin-bottom:24px">Étape 2/3 — Répartis les joueurs : <strong style="color:var(--accent)">Chapeau 1</strong> (forts) et <strong style="color:var(--blue)">Chapeau 2</strong> (autres). '+half+' joueurs par chapeau.</p>';
+
+  // Unassigned
+  if(unassigned.length>0){
+    h+='<span class="lb">Non assignés ('+unassigned.length+')</span><div style="margin-bottom:20px">';
+    unassigned.forEach(function(p){
+      var p1Full=tmpPot1.length>=half,p2Full=tmpPot2.length>=half;
+      h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--card)!important;border-radius:10px;border:1px solid var(--border);margin-bottom:6px"><span style="font-weight:600;font-size:14px;color:var(--text)">'+esc(p)+'</span><div style="display:flex;gap:6px"><button class="btn ba bs" style="'+(p1Full?'opacity:.3;cursor:not-allowed':'')+'" '+(p1Full?'disabled':'')+' onclick="tmpPot1.push(\''+esc(p)+'\');render()">🏆 Ch.1</button><button class="btn bb bs" style="'+(p2Full?'opacity:.3;cursor:not-allowed':'')+'" '+(p2Full?'disabled':'')+' onclick="tmpPot2.push(\''+esc(p)+'\');render()">🎯 Ch.2</button></div></div>'});
+    h+='</div>';
+  }
+
+  // Pots display
+  h+='<div style="display:flex;gap:12px;margin-bottom:24px">';
+  h+='<div class="pot-card" style="border-color:rgba(249,115,22,.3)"><div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:10px">🏆 Chapeau 1 ('+tmpPot1.length+'/'+half+')</div>';
+  tmpPot1.forEach(function(p,i){h+='<div class="pot-player" style="border-color:rgba(249,115,22,.2)"><span style="color:var(--text)">'+esc(p)+'</span><button class="btn bt" style="font-size:14px;padding:2px;margin-left:auto" onclick="tmpPot1.splice('+i+',1);render()">✕</button></div>'});
+  h+='</div>';
+  h+='<div class="pot-card" style="border-color:rgba(59,130,246,.3)"><div style="font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:10px">🎯 Chapeau 2 ('+tmpPot2.length+'/'+half+')</div>';
+  tmpPot2.forEach(function(p,i){h+='<div class="pot-player" style="border-color:rgba(59,130,246,.2)"><span style="color:var(--text)">'+esc(p)+'</span><button class="btn bt" style="font-size:14px;padding:2px;margin-left:auto" onclick="tmpPot2.splice('+i+',1);render()">✕</button></div>'});
+  h+='</div></div>';
+
+  var ready=tmpPot1.length===half&&tmpPot2.length===half;
+  h+='<button class="btn ba" style="width:100%;padding:16px;font-size:16px;border-radius:14px;'+(ready?'':'opacity:.4;cursor:not-allowed')+'" '+(ready?'':'disabled')+' onclick="executeDraw()">🎲 Lancer le tirage !</button>';
+  return h;
+}
+
+function executeDraw(){
+  var p1=shuf(tmpPot1.slice()),p2=shuf(tmpPot2.slice());
+  drawnTeams=[];
+  for(var i=0;i<p1.length;i++)drawnTeams.push({p1:p1[i],p2:p2[i],id:uid()});
+  subPage='result';render();
+}
+
+// Step 3: Draw result
+function pgDrawResult(){
+  var h='<h2 style="font-size:26px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text);margin-bottom:4px">🎲 Résultat du tirage</h2>'+
+    '<p style="color:var(--muted);font-size:14px;margin-bottom:24px">Étape 3/3 — Voici les équipes formées !</p>';
+  drawnTeams.forEach(function(t,i){
+    h+='<div class="draw-team" style="animation-delay:'+(i*0.15)+'s"><div style="font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:6px">Équipe '+(i+1)+'</div><div style="font-size:18px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text)"><span style="color:var(--accent)">'+esc(t.p1)+'</span> <span style="color:var(--dim)">&</span> <span style="color:var(--blue)">'+esc(t.p2)+'</span></div></div>'});
+  h+='<div style="display:flex;gap:10px;margin-top:24px"><button class="btn bo" style="flex:1;padding:14px" onclick="executeDraw()">🎲 Relancer</button><button class="btn ba" style="flex:2;padding:14px;font-size:16px" onclick="acceptDraw()">✓ Valider ces équipes</button></div>';
+  return h;
+}
+
+function acceptDraw(){
+  tmpTeams=drawnTeams.slice();
+  tmpDrawMode='draw';subPage='';page='setup';render();
+}
+
+// ═══════════════════════════════════════
+// GENERATION
+// ═══════════════════════════════════════
+function genAm(players,ns,courts,rounds){
+  var n=players.length;if(n<4)return[];
+  var spr=n-courts*4,ids=players.map(function(p){return p.id});
+  var sat={};ids.forEach(function(id){sat[id]=0});
+  var usedP={},result=[];
+  for(var r=0;r<rounds;r++){
+    var sitting=[];
+    if(spr>0){var sorted=ids.slice().sort(function(a,b){return sat[a]-sat[b]});var minV=sat[sorted[0]];var t1=shuf(sorted.filter(function(id){return sat[id]===minV}));var t2=sorted.filter(function(id){return sat[id]>minV});sitting=t1.concat(t2).slice(0,spr);sitting.forEach(function(id){sat[id]++})}
+    var active=shuf(ids.filter(function(id){return sitting.indexOf(id)===-1})),matches=[];
+    for(var c=0;c<courts;c++){var g=active.slice(c*4,c*4+4);if(g.length<4)break;var opts=[{t1:[g[0],g[1]],t2:[g[2],g[3]]},{t1:[g[0],g[2]],t2:[g[1],g[3]]},{t1:[g[0],g[3]],t2:[g[1],g[2]]}];var best=opts[0],bs=-1;opts.forEach(function(o){var k1=[o.t1[0],o.t1[1]].sort().join('+'),k2=[o.t2[0],o.t2[1]].sort().join('+');var sc=0;if(!usedP[k1])sc++;if(!usedP[k2])sc++;if(sc>bs){bs=sc;best=o}});usedP[[best.t1[0],best.t1[1]].sort().join('+')]=1;usedP[[best.t2[0],best.t2[1]].sort().join('+')]=1;
+    var sets=[];for(var s=0;s<ns;s++)sets.push({s1:'',s2:''});matches.push({id:'r'+r+'c'+c,court:c+1,team1:best.t1,team2:best.t2,sets:sets,completed:false})}
+    if(matches.length>0)result.push({round:r+1,matches:matches,sittingOut:sitting.slice(),sittingTeams:[]});
+  }return result;
+}
+
+function genTeamRR(teams,ns,courts){
+  var n=teams.length;if(n<3)return[];
+  var ids=[];for(var i=0;i<n;i++)ids.push(i);if(n%2===1)ids.push(-1);
+  var total=ids.length,numR=total-1,result=[];
+  for(var r=0;r<numR;r++){
+    var matches=[],st=[],cn=1,matchesThisRound=[];
+    for(var i=0;i<total/2;i++){var home=ids[i],away=ids[total-1-i];if(home===-1){st.push(away);continue}if(away===-1){st.push(home);continue}matchesThisRound.push({h:home,a:away})}
+    // Assign courts (only 'courts' matches play simultaneously, rest wait)
+    // For round-robin we play all matches each round so courts = matchesThisRound.length
+    matchesThisRound.forEach(function(mr){var sets=[];for(var s=0;s<ns;s++)sets.push({s1:'',s2:''});matches.push({id:'r'+r+'c'+cn,court:cn,teamIdx1:mr.h,teamIdx2:mr.a,sets:sets,completed:false});cn++});
+    result.push({round:r+1,matches:matches,sittingOut:[],sittingTeams:st});
+    var last=ids.pop();ids.splice(1,0,last);
+  }return result;
+}
+
+function launchAm(){
+  if(tmpPlayers.length<4)return;
+  var courts=tmpAutoC?Math.floor(tmpPlayers.length/4):tmpCourts;
+  var rounds=tmpAutoR?(tmpPlayers.length<=6?tmpPlayers.length-1:Math.min(tmpPlayers.length+1,14)):tmpRounds;
+  var T={id:uid(),name:tmpName.trim(),club:tmpClub.trim(),mode:'americano',players:tmpPlayers.slice(),teams:[],rounds:genAm(tmpPlayers,tmpNS,courts,rounds),numSets:tmpNS,numCourts:courts,completed:false,createdAt:Date.now()};
+  tournaments.push(T);curTid=T.id;page='tournament';AR=0;tTab='matches';save();render();
+}
+
+function launchTeams(){
+  if(tmpTeams.length<3)return;
+  var courts=tmpAutoC?Math.floor(tmpTeams.length/2):tmpCourts;
+  var T={id:uid(),name:tmpName.trim(),club:tmpClub.trim(),mode:'teams',players:[],teams:tmpTeams.slice(),rounds:genTeamRR(tmpTeams,tmpNS,courts),numSets:tmpNS,numCourts:courts,completed:false,createdAt:Date.now()};
+  tournaments.push(T);curTid=T.id;page='tournament';AR=0;tTab='matches';save();render();
+}
+
+// ═══════════════════════════════════════
+// TOURNAMENT PAGE
+// ═══════════════════════════════════════
+function pgTournament(){
+  var T=curT();if(!T)return'<p>Tournoi introuvable.</p>';
+  var totalM=0,doneM=0;T.rounds.forEach(function(r){r.matches.forEach(function(m){totalM++;if(m.completed)doneM++})});
+  var allDone=totalM>0&&doneM===totalM,pct=totalM>0?(doneM/totalM)*100:0;
+  var isT=T.mode==='teams',nE=isT?T.teams.length:T.players.length;
+
+  if(allDone&&!T.completed){T.completed=true;save()}
+
+  var h='<button class="btn bt" style="margin-bottom:16px" onclick="page=\'home\';curTid=null;render()">← Mes tournois</button>';
+  h+='<div style="margin-bottom:20px"><h2 style="font-size:24px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text)">'+esc(T.name)+'</h2>';
+  if(T.club)h+='<div style="color:var(--dim);font-size:13px;margin-top:2px">🏟️ '+esc(T.club)+'</div>';
+  h+='<p style="color:var(--muted);font-size:13px;margin-top:6px">'+doneM+'/'+totalM+' matchs · '+(isT?T.teams.length+' éq.':T.players.length+' joueurs')+' · '+T.numSets+' set'+(T.numSets>1?'s':'')+'</p></div>';
+
+  h+='<div style="display:flex;gap:8px;margin-bottom:16px"><div style="flex:1;height:6px;background:var(--card)!important;border-radius:3px;overflow:hidden;align-self:center"><div style="height:100%;width:'+pct+'%;background:'+(allDone?'var(--green)':'var(--accent)')+';border-radius:3px;transition:width .3s"></div></div><button class="btn bo bs" onclick="delTournament()">🗑️</button></div>';
+
+  if(allDone){var st=isT?getTeamSt(T):getAmSt(T);if(st.length>0){h+='<div style="background:rgba(249,115,22,.08)!important;border:1px solid rgba(249,115,22,.25);border-radius:16px;padding:24px;text-align:center;margin-bottom:20px"><div style="font-size:32px;margin-bottom:8px">🏆</div><div style="color:var(--accent);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Vainqueur</div><div style="font-size:24px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text)">'+esc(st[0].name)+'</div><div style="color:var(--muted);font-size:14px;margin-top:4px">'+st[0].pts+' pts · '+st[0].wins+'V · '+(st[0].diff>0?'+':'')+st[0].diff+' jeux</div></div>';setTimeout(showConfetti,100)}}
+
+  h+='<div style="display:flex;gap:4px;background:var(--card)!important;border-radius:12px;padding:4px;margin-bottom:20px"><button class="tab'+(tTab==='matches'?' act':'')+'" onclick="tTab=\'matches\';render()">▶ Matchs</button><button class="tab'+(tTab==='standings'?' act':'')+'" onclick="tTab=\'standings\';render()">🏆 Classement</button></div>';
+
+  if(tTab==='matches'){
+    h+='<div style="display:flex;flex-wrap:wrap;margin-bottom:16px">';T.rounds.forEach(function(r,i){var dn=r.matches.every(function(m){return m.completed});h+='<div class="rp'+(i===AR?' act':'')+(dn?' dn':'')+'" onclick="AR='+i+';render()">'+(dn?'✓ ':'')+'Tour '+r.round+'</div>'});h+='</div>';
+    var round=T.rounds[AR];
+    if(round){
+      if(isT&&round.sittingTeams&&round.sittingTeams.length>0){h+='<div style="background:var(--yellowD)!important;border:1px solid rgba(234,179,8,.3);border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:var(--yellow);text-transform:uppercase">⏸️ En attente</span><span style="font-size:14px;font-weight:600;color:var(--text)">'+round.sittingTeams.map(function(idx){return'<strong>'+esc(tName(T.teams[idx]))+'</strong>'}).join(', ')+'</span></div>'}
+      else if(!isT&&round.sittingOut&&round.sittingOut.length>0){h+='<div style="background:var(--yellowD)!important;border:1px solid rgba(234,179,8,.3);border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:var(--yellow);text-transform:uppercase">⏸️ En attente</span><span style="font-size:14px;font-weight:600;color:var(--text)">'+round.sittingOut.map(function(id){return esc(gn(T,id))}).join(', ')+'</span></div>'}
+      else{h+='<div style="background:var(--greenD)!important;border:1px solid rgba(34,197,94,.3);border-radius:14px;padding:12px 18px;margin-bottom:16px;font-size:13px;font-weight:600;color:var(--green)">✅ Tout le monde joue !</div>'}
+
+      round.matches.forEach(function(match,mi){
+        var res=match.completed?getRes(T,match):null;var t1W=res&&res.winner===1,t2W=res&&res.winner===2;
+        var name1=isT?tName(T.teams[match.teamIdx1]):match.team1.map(function(id){return gn(T,id)}).join(' & ');
+        var name2=isT?tName(T.teams[match.teamIdx2]):match.team2.map(function(id){return gn(T,id)}).join(' & ');
+        h+='<div class="mc'+(match.completed?' done':'')+'">';
+        if(match.completed)h+='<div style="position:absolute;top:12px;right:12px;color:var(--green);font-size:12px;font-weight:600">✓</div>';
+        h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px"><span class="cl">🏟️ Terrain '+match.court+'</span></div>';
+        h+='<div class="tn'+(t1W?' w':'')+'">'+esc(name1)+'</div>';
+        h+='<div style="display:flex;gap:12px;justify-content:center;margin:12px 0">';
+        match.sets.forEach(function(set,si){var dis=match.completed;h+='<div style="text-align:center"><div style="font-size:10px;color:var(--dim);margin-bottom:4px;font-weight:600">Set '+(si+1)+'</div><input type="number" min="0" max="13" class="si'+(match.completed?(t1W?' w':' l'):'')+'" value="'+set.s1+'" '+(dis?'disabled':'')+' oninput="updS('+AR+','+mi+','+si+',1,this.value)" inputmode="numeric"><div style="color:var(--dim);font-size:11px;margin:4px 0">-</div><input type="number" min="0" max="13" class="si'+(match.completed?(t2W?' w':' l'):'')+'" value="'+set.s2+'" '+(dis?'disabled':'')+' oninput="updS('+AR+','+mi+','+si+',2,this.value)" inputmode="numeric"></div>'});
+        h+='</div><div class="tn'+(t2W?' w':'')+'">'+esc(name2)+'</div>';
+        if(match.completed&&res)h+='<div style="text-align:center;color:var(--muted);font-size:13px;margin-top:8px;font-weight:600">'+match.sets.map(function(s){return s.s1+'-'+s.s2}).join(' / ')+'</div>';
+        h+='<div style="margin-top:16px">';if(!match.completed)h+='<button class="btn bg" style="width:100%;padding:12px;border-radius:10px" onclick="valM('+AR+','+mi+')">✓ Valider</button>';else h+='<button class="btn bo" style="width:100%;padding:12px;border-radius:10px" onclick="invalM('+AR+','+mi+')">Modifier</button>';h+='</div></div>'})
+    }
+  } else {h+=T.mode==='teams'?renderSt(getTeamSt(T),'Équipe'):renderSt(getAmSt(T),'Joueur')}
+  return h;
+}
+
+function updS(ri,mi,si,t,val){var T=curT();if(!T)return;var v=Math.max(0,Math.min(13,parseInt(val)||0));if(t===1)T.rounds[ri].matches[mi].sets[si].s1=v;else T.rounds[ri].matches[mi].sets[si].s2=v;save()}
+function valM(ri,mi){var T=curT();if(!T)return;var m=T.rounds[ri].matches[mi];m.sets.forEach(function(s){if(s.s1===''||s.s1===undefined)s.s1=0;if(s.s2===''||s.s2===undefined)s.s2=0});m.completed=true;save();render()}
+function invalM(ri,mi){var T=curT();if(!T)return;T.rounds[ri].matches[mi].completed=false;save();render()}
+function delTournament(){if(!confirm('Supprimer ce tournoi ?'))return;tournaments=tournaments.filter(function(t){return t.id!==curTid});curTid=null;page='home';save();render()}
+
+function getRes(T,m){var sw1=0,sw2=0,g1=0,g2=0;for(var i=0;i<m.sets.length;i++){var s1=parseInt(m.sets[i].s1),s2=parseInt(m.sets[i].s2);if(isNaN(s1)||isNaN(s2))return null;g1+=s1;g2+=s2;if(s1>s2)sw1++;else if(s2>s1)sw2++}var need=T.numSets<=1?1:2;return{sw1:sw1,sw2:sw2,g1:g1,g2:g2,winner:sw1>=need?1:sw2>=need?2:0}}
+
+function getAmSt(T){var st={};T.players.forEach(function(p){st[p.id]={name:p.name,pts:0,wins:0,losses:0,diff:0}});T.rounds.forEach(function(r){r.matches.forEach(function(m){if(!m.completed)return;var res=getRes(T,m);if(!res)return;m.team1.forEach(function(pid){if(!st[pid])return;st[pid].diff+=res.g1-res.g2;if(res.winner===1){st[pid].pts+=2;st[pid].wins++}else if(res.winner===2){st[pid].losses++}});m.team2.forEach(function(pid){if(!st[pid])return;st[pid].diff+=res.g2-res.g1;if(res.winner===2){st[pid].pts+=2;st[pid].wins++}else if(res.winner===1){st[pid].losses++}})})});var a=[];for(var k in st)a.push(st[k]);a.sort(function(a,b){return b.pts-a.pts||b.diff-a.diff||b.wins-a.wins});return a}
+
+function getTeamSt(T){var st=[];T.teams.forEach(function(t,i){st.push({idx:i,name:tName(t),pts:0,wins:0,losses:0,diff:0})});T.rounds.forEach(function(r){r.matches.forEach(function(m){if(!m.completed)return;var res=getRes(T,m);if(!res)return;st[m.teamIdx1].diff+=res.g1-res.g2;st[m.teamIdx2].diff+=res.g2-res.g1;if(res.winner===1){st[m.teamIdx1].pts+=2;st[m.teamIdx1].wins++;st[m.teamIdx2].losses++}else if(res.winner===2){st[m.teamIdx2].pts+=2;st[m.teamIdx2].wins++;st[m.teamIdx1].losses++}})});st.sort(function(a,b){return b.pts-a.pts||b.diff-a.diff||b.wins-a.wins});return st}
+
+function renderSt(st,lb){var totalM=0,doneM=0;var T=curT();T.rounds.forEach(function(r){r.matches.forEach(function(m){totalM++;if(m.completed)doneM++})});var allDone=totalM>0&&doneM===totalM;var medals=['🥇','🥈','🥉'];var h='<div class="sh"><span>#</span><span>'+lb+'</span><span style="text-align:center">PTS</span><span style="text-align:center">V</span><span style="text-align:center">D</span><span style="text-align:center">+/-</span></div>';st.forEach(function(p,i){h+='<div class="sr'+(i===0&&allDone?' win':'')+'"><span style="font-weight:800;font-size:14px;color:'+(i<3?'var(--accent)':'var(--dim)')+'">'+(i<3?medals[i]:i+1)+'</span><span style="font-weight:700;font-size:14px;color:var(--text)">'+esc(p.name)+'</span><span style="text-align:center;font-weight:800;font-size:16px;color:var(--accent);font-family:Outfit,sans-serif">'+p.pts+'</span><span style="text-align:center;font-weight:600;font-size:13px;color:var(--green)">'+p.wins+'</span><span style="text-align:center;font-weight:600;font-size:13px;color:var(--red)">'+p.losses+'</span><span style="text-align:center;font-weight:700;font-size:13px;color:'+(p.diff>0?'var(--green)':p.diff<0?'var(--red)':'var(--dim)')+'">'+(p.diff>0?'+':'')+p.diff+'</span></div>'});return h}
+
+// ── RULES ───────────────────────────────
+function pgRules(){
+  return '<button class="btn bt" style="margin-bottom:16px" onclick="page=\'home\';render()">← Retour</button>'+
+    '<h2 style="font-size:28px;font-weight:800;font-family:Outfit,sans-serif;color:var(--text);margin-bottom:24px">🎾 Règles</h2>'+
+    '<div class="cd" style="margin-bottom:12px"><h3 style="font-size:16px;font-weight:700;margin-bottom:8px;color:var(--text)">🔄 Americano</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">Partenaires changent chaque tour. Classement individuel. 1 terrain / 4 joueurs.</p></div>'+
+    '<div class="cd" style="margin-bottom:12px"><h3 style="font-size:16px;font-weight:700;margin-bottom:8px;color:var(--text)">👥 Équipes fixes</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">Équipes formées au début (manuellement ou par tirage). Round-robin complet.</p></div>'+
+    '<div class="cd" style="margin-bottom:12px"><h3 style="font-size:16px;font-weight:700;margin-bottom:8px;color:var(--text)">🎲 Tirage au sort</h3><p style="color:var(--muted);font-size:14px;line-height:1.7">Système de chapeaux (comme la Ligue des Champions). Chapeau 1 = joueurs forts, Chapeau 2 = autres. Un joueur de chaque chapeau par équipe pour garantir l\'équilibre.</p></div>'+
+    '<div class="cd" style="margin-bottom:12px"><h3 style="font-size:16px;font-weight:700;margin-bottom:8px;color:var(--text)">🏆 Points</h3><p style="color:var(--muted);font-size:14px;line-height:1.7"><strong style="color:var(--green)">Victoire = 2 pts</strong> · <strong style="color:var(--red)">Défaite = 0 pt</strong><br>Départage : diff. jeux → nb victoires</p></div>';
+}
+
+function showConfetti(){var c=document.getElementById('confetti');if(!c)return;c.style.display='';c.innerHTML='';var cols=['#F97316','#22C55E','#3B82F6','#EAB308','#EF4444','#A855F7'];for(var i=0;i<60;i++){var el=document.createElement('div');el.style.cssText='position:absolute;top:-10px;left:'+Math.random()*100+'%;width:'+(6+Math.random()*8)+'px;height:'+(6+Math.random()*8)+'px;background:'+cols[i%6]+';border-radius:'+(Math.random()>.5?'50%':'2px')+';animation:confettiFall '+(2+Math.random()*2)+'s ease-in forwards;animation-delay:'+Math.random()*.5+'s';c.appendChild(el)}setTimeout(function(){c.style.display='none'},4500)}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+load();render();
+</script>
+</body>
+</html>
